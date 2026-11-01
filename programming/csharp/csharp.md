@@ -1,51 +1,54 @@
-# Table of Contents
-- [Table of Contents](#table-of-contents)
-  - [General](#general)
-    - [What is Boxing and Unboxing?](#what-is-boxing-and-unboxing)
-  - [Boxing allocates memory on the heap and can negatively impact performance if overused.](#boxing-allocates-memory-on-the-heap-and-can-negatively-impact-performance-if-overused)
-    - [What is the difference between ref and out?](#what-is-the-difference-between-ref-and-out)
-    - [What does the using keyword do?](#what-does-the-using-keyword-do)
-    - [What is the difference between a method and a function in C#?](#what-is-the-difference-between-a-method-and-a-function-in-c)
-    - [What is the difference between a value type and a reference type in C#?](#what-is-the-difference-between-a-value-type-and-a-reference-type-in-c)
-    - [Can you explain the use of the "this" keyword in C#?](#can-you-explain-the-use-of-the-this-keyword-in-c)
-    - [Can you explain the difference between a static and an instance method in C#?](#can-you-explain-the-difference-between-a-static-and-an-instance-method-in-c)
-    - [What is a generic type in C# and why is it used?](#what-is-a-generic-type-in-c-and-why-is-it-used)
-    - [What is an extension method in C# and how is it implemented?](#what-is-an-extension-method-in-c-and-how-is-it-implemented)
-    - [Can you explain the difference between a method and an operator in C#?](#can-you-explain-the-difference-between-a-method-and-an-operator-in-c)
-    - [Can you explain the difference between lazy and eager evaluation in C#?](#can-you-explain-the-difference-between-lazy-and-eager-evaluation-in-c)
-    - [Explain the use of reflection in C#?](#explain-the-use-of-reflection-in-c)
-    - [Explain the ?? operator and what is the correct way to use it in your code?](#explain-the--operator-and-what-is-the-correct-way-to-use-it-in-your-code)
-    - [Can you explain the use of the as operator in C# and the best way to use it?](#can-you-explain-the-use-of-the-as-operator-in-c-and-the-best-way-to-use-it)
-    - [Can you demonstrate how you would use a bitwise operator in C#?](#can-you-demonstrate-how-you-would-use-a-bitwise-operator-in-c)
-    - [What is the difference between IEnumerable and IQueryable?](#what-is-the-difference-between-ienumerable-and-iqueryable)
-  - [Object oriented programming](#object-oriented-programming)
-    - [What is object-oriented programming?](#what-is-object-oriented-programming)
-    - [What is a sealed class in C# and why is it used?](#what-is-a-sealed-class-in-c-and-why-is-it-used)
-    - [What is an abstract class in C# and when is it used?](#what-is-an-abstract-class-in-c-and-when-is-it-used)
-    - [What is an interface in C# and what is its purpose?](#what-is-an-interface-in-c-and-what-is-its-purpose)
-    - [Can you explain the difference between an abstract class and an interface in C#?](#can-you-explain-the-difference-between-an-abstract-class-and-an-interface-in-c)
-    - [What is a constructor in C# and what are its different types?](#what-is-a-constructor-in-c-and-what-are-its-different-types)
-    - [What is the purpose of the base keyword in C#?](#what-is-the-purpose-of-the-base-keyword-in-c)
-    - [How can you use the "base" keyword in C# to call the base class constructor?](#how-can-you-use-the-base-keyword-in-c-to-call-the-base-class-constructor)
-    - [Can you discuss the differences between virtual methods and abstract methods in C#](#can-you-discuss-the-differences-between-virtual-methods-and-abstract-methods-in-c)
-    - [How can you use inheritance and polymorphism together to achieve dynamic dispatch in C#?](#how-can-you-use-inheritance-and-polymorphism-together-to-achieve-dynamic-dispatch-in-c)
-  - [LINQ](#linq)
-    - [What is LINQ in C# and what is its purpose?](#what-is-linq-in-c-and-what-is-its-purpose)
-    - [Can you explain the difference between a query expression and a method chain in LINQ?](#can-you-explain-the-difference-between-a-query-expression-and-a-method-chain-in-linq)
-    - [How can LINQ be used to perform grouping and aggregation operations on data?](#how-can-linq-be-used-to-perform-grouping-and-aggregation-operations-on-data)
-  - [Events](#events)
-    - [What is a delegate in C# and how is it used?](#what-is-a-delegate-in-c-and-how-is-it-used)
-    - [What is an event in C# and how is it different from a delegate?](#what-is-an-event-in-c-and-how-is-it-different-from-a-delegate)
-    - [How can you subscribe and unsubscribe to an event in C#?](#how-can-you-subscribe-and-unsubscribe-to-an-event-in-c)
-    - [What is an anonymous method in C# and how is it used?](#what-is-an-anonymous-method-in-c-and-how-is-it-used)
-  - [Concurrency and Asynchronous Programming](#concurrency-and-asynchronous-programming)
-    - [What is async/await?](#what-is-asyncawait)
-    - [What is the difference between Task and Thread?](#what-is-the-difference-between-task-and-thread)
-    - [What is a coroutine in C#?](#what-is-a-coroutine-in-c)
-  - [References](#references)
+# C# Interview Preparation
+
+## Table of Contents
+
+- [General](#general)
+- [Object-oriented programming](#object-oriented-programming)
+- [Collections and generics](#collections-and-generics)
+- [Exceptions, resources, and memory](#exceptions-resources-and-memory)
+- [LINQ](#linq)
+- [Events](#events)
+- [Concurrency and asynchronous programming](#concurrency-and-asynchronous-programming)
+- [Practice questions and readiness checklist](#practice-questions-and-readiness-checklist)
+- [References](#references)
 
 
 ## General
+
+### What is the difference between C# and .NET?
+
+C# is a programming language. .NET is the platform that provides the runtime, base
+libraries, SDK, and tooling used to build and run applications. C# is not limited to a
+single application type: it is used for web services, desktop applications, games,
+cloud services, and command-line tools.
+
+---
+
+### What are CLR, IL, and JIT?
+
+- **CLR (Common Language Runtime)** executes managed .NET code and provides services
+  such as garbage collection, exception handling, type safety, and threading.
+- **IL (Intermediate Language)** is the platform-independent instruction set normally
+  produced by the C# compiler together with type metadata.
+- **JIT (Just-In-Time compiler)** compiles IL into native machine code for the current
+  platform while the application runs.
+
+The simplified pipeline is:
+
+```text
+C# source -> IL and metadata -> CLR/JIT -> native machine code
+```
+
+---
+
+### What is managed code?
+
+Managed code runs under the control of the CLR. The runtime manages memory, type
+safety, exceptions, and other execution services. Managed code can still leak memory
+when objects remain reachable, and it must explicitly release scarce unmanaged
+resources such as file handles and sockets.
+
+---
 
 ### What is Boxing and Unboxing?
 Boxing is the process of converting a value type (e.g., int) to a reference type (object).
@@ -59,12 +62,13 @@ int y = (int)obj;     // Unboxing
 Boxing allocates memory on the heap and can negatively impact performance if overused.
 ---
 
-### What is the difference between ref and out?
+### What is the difference between `ref`, `out`, and `in`?
 
-| Feature                     | `ref`    | `out`        |
-| --------------------------- | -------- | ------------ |
-| Initialization before use   | Required | Not required |
-| Must assign value in method | Optional | Required     |
+| Modifier | Must be initialized before the call | Rules inside the method |
+| -------- | ----------------------------------- | ----------------------- |
+| `ref` | Yes | Can be read and assigned |
+| `out` | No | Must be assigned before returning |
+| `in` | Yes | Passed by reference but cannot be reassigned through the parameter |
 
 
 ```cs
@@ -76,13 +80,21 @@ void Test(ref int a, out int b) {
 
 - `ref` allows a method to read and modify an already initialized variable.
 
-- `out` is used to return multiple values; the variable must be assigned inside the method.
+- `out` is used to return additional values; the variable must be assigned inside the method.
+
+- `in` can avoid copying a large struct, but it is not automatically faster for small
+  types. A tuple or named result type can be clearer than multiple `out` parameters.
 
 ---
 
 ### What does the using keyword do?
 
-Automatically disposes of resources (implements `IDisposable`) when the scope ends.
+`using` has several meanings:
+
+- a `using` directive imports a namespace (or creates an alias);
+- a `using` statement/declaration guarantees that `Dispose()` is called when the
+  scope ends, including when an exception is thrown;
+- `await using` similarly calls `DisposeAsync()` for `IAsyncDisposable` resources.
 
 ```cs
 using (var file = new FileStream("test.txt", FileMode.Open)) {
@@ -125,7 +137,11 @@ In C#, data types are categorized into two main categories: value types and refe
 
 * **Value Types**:  
   
-Value types directly store the value itself, and they are usually stored in the stack memory. When you assign a value type to a new variable or pass it as a parameter to a method, a copy of the value is made. As a result, changes made to the copied value do not affect the original value.
+Value-type variables contain their data directly. Assignment and pass-by-value copy
+that data. Do not define value types as "stack types": a value can be inside a heap
+object (for example, as a class field), boxed on the heap, or stored in other runtime
+locations. Stack versus heap depends on the value's lifetime and context, not only on
+whether its type is a `struct` or a `class`.
 
 ```cs
 // Numeric Types:
@@ -152,7 +168,10 @@ p2.X = 5;              // Changing p2 does not affect p1
 
 * **Reference Types**:  
   
-Reference types store a reference to the memory location where the data is actually stored, usually on the heap. When you assign a reference type to a new variable or pass it as a parameter to a method, you're passing a reference to the same memory location. This means changes made to the data are reflected wherever that data is referenced.
+Reference-type variables contain a reference to an object. Assignment and
+pass-by-value copy the reference, so both variables initially point to the same
+object. Mutating that object is visible through either reference, while assigning one
+variable to a different object does not change the other variable.
 
 ```cs
 // Classes:
@@ -456,7 +475,7 @@ class Program
         // Bitwise XOR
         int resultXor = num1 ^ num2;  // Binary: 1100 (12 in decimal)
         // Bitwise NOT (Unary)
-        int resultNot = ~num1;        // Binary: 0101 (in two's complement)
+        int resultNot = ~num1;        // -11: all 32 bits are inverted
         // Bitwise Left Shift
         int resultLeftShift = num1 << 1;  // Binary: 10100 (20 in decimal)
         // Bitwise Right Shift
@@ -469,19 +488,136 @@ class Program
 
 ### What is the difference between IEnumerable and IQueryable?
 
-| Feature      | `IEnumerable`      | `IQueryable`                |
-| ------------ | ------------------ | --------------------------- |
-| Execution    | In-memory          | Database-side (deferred)    |
-| Suitable for | LINQ to Objects    | LINQ to Entities (e.g., EF) |
-| Filtering    | After loading data | Translated to SQL query     |
+| Feature       | `IEnumerable<T>`                 | `IQueryable<T>`                         |
+| ------------- | -------------------------------- | --------------------------------------- |
+| Query form    | Delegates (`Func<...>`)          | Expression trees                        |
+| Typical use   | LINQ to Objects                  | Remote providers such as EF Core        |
+| Execution     | Usually local and often deferred | Provider-defined and usually deferred   |
+| Main risk     | Repeated enumeration             | Unsupported or inefficient translation |
 
 - `IEnumerable` is best for in-memory collections.
 
-- `IQueryable` builds expression trees and executes queries on the data source (e.g., SQL DB).
+- `IQueryable` builds an expression tree that a provider may translate (for example,
+  to SQL). It does not inherently mean "database-side"; the provider determines the
+  behavior. Calling `AsEnumerable()` switches subsequent operators to LINQ to Objects.
 
 ---
 
-## Object oriented programming 
+### Does C# pass arguments by value or by reference?
+
+Arguments are passed by value unless a parameter uses `ref`, `out`, or `in`. For a
+reference type, the value being copied is the reference, not the object. The method
+can mutate the shared object, but replacing its local reference does not replace the
+caller's variable.
+
+```cs
+static void Rename(Person person)
+{
+    person.Name = "Changed";          // Mutates the original object
+    person = new Person("Different"); // Replaces only the local copy of the reference
+}
+```
+
+---
+
+### What is the difference between `object`, `var`, and `dynamic`?
+
+| Keyword/type | Meaning |
+| ------------ | ------- |
+| `object` | The root type. Access to members of the runtime value normally requires casting or pattern matching. |
+| `var` | Compile-time type inference. The variable still has one fixed static type. |
+| `dynamic` | Defers member binding and type checks until runtime. Invalid operations compile but fail at runtime. |
+
+```cs
+var count = 10;        // Statically typed as int
+object boxed = 10;     // Statically object; the int is boxed
+dynamic value = 10;    // Member lookup is deferred until runtime
+```
+
+Prefer static typing. `dynamic` is useful at specific interoperability boundaries but
+removes compiler guarantees.
+
+---
+
+### What are nullable value types and nullable reference types?
+
+`int?` is shorthand for `Nullable<int>` and can actually store either an integer or
+`null`. In a nullable-enabled project, `string?` is a compiler annotation saying that
+the reference may be null; its runtime type is still `string`.
+
+```cs
+int length = text?.Length ?? 0;
+name ??= "Unknown";
+```
+
+- `?.` performs null-conditional access.
+- `??` supplies a fallback for `null`.
+- `??=` assigns only when the left side is `null`.
+- The null-forgiving operator `!` only suppresses a compiler warning; it does not make
+  a value non-null at runtime.
+
+---
+
+### What is the difference between implicit conversion, casting, `is`, and `as`?
+
+An implicit conversion is accepted by the compiler when it is considered safe. An
+explicit cast may lose information or throw an exception. Pattern matching with `is`
+both checks and captures a compatible value:
+
+```cs
+if (value is string text)
+{
+    Console.WriteLine(text.Length);
+}
+```
+
+The `as` operator returns `null` instead of throwing when conversion fails. It works
+with reference types and nullable value types. A direct incompatible cast throws
+`InvalidCastException`.
+
+---
+
+### What is the difference between `const`, `readonly`, and `static readonly`?
+
+- A `const` is a compile-time constant and is implicitly static.
+- A `readonly` instance field can be assigned at declaration or in an instance
+  constructor.
+- A `static readonly` field can be assigned at declaration or in a static constructor.
+
+A public `const` value is embedded into the consuming assembly at compile time. For a
+library value that may change between versions, `static readonly` is often safer.
+
+---
+
+### Why is `string` immutable, and when should you use `StringBuilder`?
+
+A string cannot be changed after creation. Operations such as `Replace` and repeated
+concatenation produce new strings. Immutability makes strings safe to share, intern,
+and use as hash keys.
+
+Use `StringBuilder` when building a large string through many modifications, especially
+inside a loop. A few simple `+` operations are usually clearer and may be optimized by
+the compiler.
+
+---
+
+### How should strings be compared?
+
+Choose comparison rules explicitly:
+
+```cs
+bool sameIdentifier = string.Equals(
+    left,
+    right,
+    StringComparison.OrdinalIgnoreCase);
+```
+
+`Ordinal` and `OrdinalIgnoreCase` are usually appropriate for technical identifiers.
+User-facing text may require culture-aware comparison.
+
+---
+
+## Object-oriented programming
 
 ### What is object-oriented programming?
 
@@ -590,6 +726,29 @@ class Square : Shape
 }
 ```
 
+### What are access modifiers in C#?
+
+Access modifiers control where a type or member can be used.
+
+| Modifier | Accessible from |
+| -------- | --------------- |
+| `public` | Any code that can reference the containing assembly/type |
+| `private` | Only the containing type |
+| `protected` | The containing type and its derived types |
+| `internal` | The same assembly |
+| `protected internal` | The same assembly **or** a derived type in another assembly |
+| `private protected` | A derived type **within the same assembly** |
+| `file` | The same source file; valid for top-level types |
+
+Top-level types can normally be `public` or `internal` (`file` is also available for
+file-local types). A top-level type is `internal` by default. Class members are
+`private` by default, while interface contract members are normally `public`.
+
+Use the least permissive access level that satisfies the design. This reduces coupling
+and protects a type's invariants.
+
+---
+
 ### What is a sealed class in C# and why is it used?
 
 In C#, a sealed class is a class that cannot be inherited by other classes. When a class is marked as sealed, it means that it is complete and cannot be extended further.
@@ -641,7 +800,10 @@ public class Rectangle : Shape
 ---
 
 ### What is an interface in C# and what is its purpose?
-In C#, an interface is a contract that defines a set of methods, properties, events, or indexers without implementing them. An interface does not contain any code for the behavior; it only specifies what can be done, not how it is done. Classes or structs that implement an interface are responsible for providing the concrete implementation for each member defined in the interface.
+In C#, an interface primarily defines a contract consisting of methods, properties,
+events, and indexers. Since C# 8, interfaces can also provide default implementations;
+newer C# versions also support static abstract members. Interfaces still cannot hold
+per-instance state through instance fields.
 
 **Purpose of Interfaces in C#**  
 
@@ -726,13 +888,17 @@ public abstract class Animal
 
 **Interface:**  
 
-An interface defines a contract for classes to implement. It contains only the signatures of methods, properties, events, or indexers without any implementation.
+An interface defines a contract for classes or structs to implement. It usually
+contains member signatures, but modern C# also permits default implementations and
+static members. It cannot contain instance fields or constructors for implementers.
 
 **Key Features:**  
 
 * **Multiple Inheritance**: A class can implement multiple interfaces.
-* **Members**: Cannot include fields or concrete members; all members are implicitly public and abstract.
-* **Access Modifiers**: Members cannot have access modifiers; they are always public.
+* **Members**: Cannot contain instance fields, but may contain default implementations
+  and static members in modern C#.
+* **Access Modifiers**: Contract members are normally public; members with default
+  implementations can use other permitted modifiers.
 * **Purpose**: Used when there is a "can-do" relationship or when you want to define a strict contract.
 
 ```cs
@@ -747,9 +913,9 @@ public interface IAnimal
 
 | Feature              | Abstract Class                           | Interface                                  |
 | -------------------- | ---------------------------------------- | ------------------------------------------ |
-| **Implementation**   | Can include concrete methods and fields. | Cannot include concrete methods or fields. |
+| **Implementation**   | Can include concrete methods and fields. | Can include default methods, but no instance fields. |
 | **Inheritance**      | Single inheritance allowed.              | Multiple inheritance allowed.              |
-| **Access Modifiers** | Members can have any access modifier.    | All members are implicitly `public`.       |
+| **Access Modifiers** | Members can have any access modifier.    | Contract members are normally `public`.    |
 | **Constructors**     | Can have constructors.                   | Cannot have constructors.                  |
 | **Usage Scenario**   | Use for shared behavior or base class.   | Use for defining a contract.               |
 
@@ -826,10 +992,10 @@ public class Car : Vehicle
 ```cs
 public class DerivedClass : BaseClass
 {
-    public DerivedClass(args)
+    public DerivedClass(int value) : base(value)
     {
         base.MethodInBaseClass();
-        int value = base.PropertyInBaseClass;
+        int inheritedValue = base.PropertyInBaseClass;
     }
 }
 ```
@@ -915,6 +1081,185 @@ This is an example of dynamic dispatch using inheritance and polymorphism in C#.
 
 
 
+### What is the difference between `==`, `Equals`, and `ReferenceEquals`?
+
+- `ReferenceEquals(a, b)` asks whether both references point to the same object.
+- `Equals` represents logical equality and can be overridden.
+- `==` is an operator and can be overloaded for a user-defined type.
+
+If a type implements value equality, equal objects must return the same hash code.
+Fields used by `Equals` and `GetHashCode` should not change while the object is stored
+in a `Dictionary` or `HashSet`.
+
+---
+
+### What is the difference between a class, a struct, and a record?
+
+- A `class` is a reference type and is suitable for an entity with identity and a
+  lifecycle.
+- A `struct` is a value type and is suitable for a small value without identity. It is
+  usually best when immutable.
+- A `record class` is a reference type with value-based equality and convenient
+  non-destructive mutation through `with`.
+- A `record struct` combines value-type storage with record equality semantics.
+
+Avoid large mutable structs: copying and then mutating different copies is expensive
+and error-prone.
+
+---
+
+### What is the difference between a field and a property?
+
+A field stores data. A property defines an access API through `get`, `set`, or `init`
+and may validate, calculate, or hide how a value is stored. Public state is normally
+exposed through properties, while implementation details remain private fields.
+
+```cs
+public string Name { get; init; } = "Unknown";
+public int Age { get; private set; }
+```
+
+---
+
+### What is the difference between overloading, overriding, and hiding?
+
+- **Overloading** uses the same member name with different parameter lists. Selection
+  happens at compile time.
+- **Overriding** replaces a `virtual` or `abstract` implementation. Selection depends
+  on the runtime type.
+- **Hiding** uses `new` to hide an inherited member. Selection depends on the static
+  type of the reference and should be used carefully.
+
+A method cannot be overloaded only by changing its return type.
+
+---
+
+## Collections and generics
+
+### What are generic constraints?
+
+Constraints state what a type argument must support, allowing the generic code to use
+those operations safely.
+
+```cs
+static T Max<T>(T left, T right) where T : IComparable<T>
+{
+    return left.CompareTo(right) >= 0 ? left : right;
+}
+```
+
+Common constraints include `class`, `struct`, `notnull`, `new()`, a base class, and
+one or more interfaces.
+
+---
+
+### What are covariance and contravariance?
+
+- Covariance (`out T`) allows a more specific producer to be used as a more general
+  producer. For example, `IEnumerable<string>` can be assigned to
+  `IEnumerable<object>`.
+- Contravariance (`in T`) allows a consumer of a more general type to be used where a
+  consumer of a more specific type is expected.
+
+Variance applies to generic interfaces and delegates and only supports reference-type
+conversions.
+
+---
+
+### How do you choose a basic collection?
+
+| Collection | Typical use | Typical complexity |
+| ---------- | ----------- | ------------------ |
+| `T[]` | Fixed-size indexed data | Index access: `O(1)` |
+| `List<T>` | Dynamic ordered list | Index: `O(1)`, search: `O(n)` |
+| `Dictionary<TKey,TValue>` | Lookup by unique key | Lookup: average `O(1)` |
+| `HashSet<T>` | Uniqueness and membership checks | `Contains`: average `O(1)` |
+| `Queue<T>` | FIFO processing | Enqueue/dequeue: `O(1)` |
+| `Stack<T>` | LIFO processing | Push/pop: `O(1)` |
+
+Insertion into the middle of a `List<T>` is usually `O(n)`. Hash collections depend on
+a correct equality comparer and stable hash codes; their worst case can be `O(n)`.
+
+---
+
+### What are `IEnumerable<T>` and `IEnumerator<T>`?
+
+`IEnumerable<T>` represents a sequence that can be enumerated. Its `GetEnumerator`
+method produces an `IEnumerator<T>`, which exposes `MoveNext()` and `Current`.
+`foreach` uses this protocol and disposes the enumerator when necessary.
+
+A method using `yield return` is compiled into an iterator state machine:
+
+```cs
+static IEnumerable<int> GetEvenNumbers(IEnumerable<int> source)
+{
+    foreach (int number in source)
+    {
+        if (number % 2 == 0)
+            yield return number;
+    }
+}
+```
+
+---
+
+## Exceptions, resources, and memory
+
+### How do `try`, `catch`, and `finally` work?
+
+`catch` handles a compatible exception. `finally` normally runs whether the protected
+code succeeds or fails and is used for cleanup. Catch only exceptions that the current
+layer can handle meaningfully, and order handlers from more specific to more general.
+
+Exceptions should represent exceptional failures, not ordinary control flow.
+
+---
+
+### What is the difference between `throw;` and `throw ex;`?
+
+Inside a `catch`, `throw;` preserves the original stack trace. `throw ex;` resets the
+throw location and loses useful diagnostic information. To add context, wrap the
+original exception as the `InnerException` of a more meaningful exception.
+
+---
+
+### Why are `IDisposable` and `using` necessary if .NET has a GC?
+
+The GC reclaims managed memory, but it does not guarantee timely release of scarce
+resources such as file handles, sockets, and database connections. `Dispose` performs
+deterministic cleanup, and `using` guarantees that it is called even when an exception
+occurs.
+
+```cs
+using var stream = File.OpenRead(path);
+// stream.Dispose() is called when the current scope exits.
+```
+
+For asynchronous cleanup, use `IAsyncDisposable` and `await using`.
+
+---
+
+### How does garbage collection work in .NET?
+
+The GC finds managed objects that are no longer reachable and reclaims their memory.
+Generations 0, 1, and 2 optimize for the observation that most objects die young. The
+Large Object Heap is used for large allocations and has different performance costs.
+
+Do not call `GC.Collect()` without a measured and justified reason. The GC cannot fix
+a logical memory leak where an unnecessary object remains reachable through a static
+collection, cache, or event subscription.
+
+---
+
+### What is the difference between a finalizer and `Dispose`?
+
+`Dispose` is called deterministically by the resource owner. A finalizer is called by
+the GC at an unspecified time and is only needed for a type that directly owns an
+unmanaged resource. Prefer wrapping native resources in `SafeHandle` and exposing an
+`IDisposable` API.
+
+---
+
 ## LINQ
 
 ### What is LINQ in C# and what is its purpose?
@@ -940,7 +1285,8 @@ var query = from num in numbers
             where num % 2 == 0
             select num;
 ```
-* A method chain, on the other hand, is an imperative syntax for defining queries using a series of extension methods that operate on an initial data source object. 
+* A method chain is the fluent syntax for the same declarative query operators. It
+  uses extension methods that operate on an initial data source object.
 ```cs
 var query = numbers.Where(num => num % 2 == 0);
 ```
@@ -977,7 +1323,47 @@ var totalPricesByCategory = products
 
 ---
 
-## Events 
+### What is deferred execution in LINQ?
+
+Many operators returning `IEnumerable<T>` only construct a query. The query runs when
+it is enumerated. Changes to the source before enumeration may therefore change the
+result, and enumerating the query twice repeats the work.
+
+```cs
+var query = numbers.Where(number => number > 0); // Not executed yet
+var snapshot = query.ToList();                   // Executed and materialized
+```
+
+Operators such as `ToList`, `ToArray`, `Count`, `First`, `Single`, and aggregation
+operators trigger execution.
+
+---
+
+### What is the difference between `First`, `Single`, and their `OrDefault` variants?
+
+- `First` requires at least one matching element and returns the first.
+- `Single` requires exactly one matching element and checks that no second element
+  exists.
+- `FirstOrDefault` and `SingleOrDefault` return the default value when no element
+  exists, but `SingleOrDefault` still throws when more than one element matches.
+
+Choose the operator based on the data invariant rather than convenience.
+
+---
+
+### What LINQ mistakes are common in interviews and production code?
+
+- Enumerating an expensive sequence several times.
+- Calling `ToList()` too early and loading more data than necessary.
+- Hiding `O(n²)` work inside nested `Any`, `First`, or `Contains` calls.
+- Using `Single` when uniqueness is not guaranteed.
+- Assuming a deferred query ran when it was declared.
+- Mixing remote `IQueryable` operations and local operations without noticing the
+  boundary or inspecting the generated query.
+
+---
+
+## Events
 
 ### What is a delegate in C# and how is it used?
 
@@ -1126,7 +1512,7 @@ In C#, an anonymous method is a method that does not have a name and is defined 
 Anonymous methods can be defined using the delegate keyword, followed by the argument list and body of the method. 
 
 ```cs
-delegate (int x, int y) {
+Func<int, int, int> myDelegate = delegate (int x, int y) {
     return x + y;
 };
 ```
@@ -1147,9 +1533,11 @@ Anonymous methods are commonly used in event handling and LINQ queries, among ot
 
 ## Concurrency and Asynchronous Programming
 
-###  What is async/await?
+### What is async/await?
 
-`async` and `await` are used for asynchronous programming in C# to avoid blocking the main thread.
+`async` and `await` compose asynchronous operations without blocking a thread while an
+incomplete I/O operation is in progress. They do not automatically create a new
+thread, and `async` alone does not make a method run in parallel.
 
 ```cs
 public async Task<string> GetDataAsync() {
@@ -1158,9 +1546,10 @@ public async Task<string> GetDataAsync() {
 }
 ```
 
-- `async` marks a method as asynchronous.
+- `async` permits `await` in the method and transforms it into a state machine.
 
-- `await` pauses execution until the awaited task is complete.
+- If the task is incomplete, `await` returns control to the caller and schedules the
+  continuation. It does not block the current thread.
 
 - Great for I/O-bound tasks (web requests, file access).
 
@@ -1173,11 +1562,106 @@ public async Task<string> GetDataAsync() {
 | Abstraction | High-level                    | Low-level                    |
 | Lightweight | Yes                           | No (more expensive)          |
 | Managed by  | Task Scheduler (.NET runtime) | OS-level thread management   |
-| Best for    | Asynchronous programming      | Long-running background work |
+| Best for    | Composing async or parallel work | Rare cases needing a dedicated OS thread |
 
 - `Task` is preferred for asynchronous operations, especially with `async/await`.
 
-- `Thread` gives more control but is heavier and harder to manage.
+- `Task` does not always mean a thread: an I/O task can complete without occupying a
+  thread while it waits. A task doing CPU work may run on a ThreadPool thread.
+
+- `Thread` gives lower-level control but is heavier and is rarely the first choice in
+  application code.
+
+---
+
+### What is the difference between asynchrony and parallelism?
+
+Asynchrony is about composing work without blocking while it waits, especially for
+I/O. Parallelism is about executing work simultaneously, usually on multiple cores.
+An asynchronous operation may use no thread while waiting, and parallel code is not
+automatically asynchronous.
+
+---
+
+### When should `Task.Run` be used?
+
+`Task.Run` schedules CPU-bound work on the ThreadPool and can keep a UI thread
+responsive. Do not wrap an already asynchronous I/O method in `Task.Run`; this adds
+unnecessary scheduling and does not make the I/O more asynchronous.
+
+---
+
+### Why should `async void` usually be avoided?
+
+The caller cannot await it, compose it, or reliably observe its exceptions. Prefer
+`Task` or `Task<T>`. The main valid exception is an event handler whose delegate
+signature requires `void`.
+
+---
+
+### How do you run independent asynchronous operations concurrently?
+
+Start all independent operations before awaiting them, then use `Task.WhenAll`:
+
+```cs
+Task<User> userTask = LoadUserAsync(id, cancellationToken);
+Task<Order[]> ordersTask = LoadOrdersAsync(id, cancellationToken);
+
+await Task.WhenAll(userTask, ordersTask);
+
+User user = await userTask;
+Order[] orders = await ordersTask;
+```
+
+If one operation depends on another, await them sequentially. Avoid starting an
+unbounded number of operations; use throttling where necessary.
+
+---
+
+### How does cancellation work?
+
+Cancellation is cooperative. The caller passes a `CancellationToken`, and the
+operation checks it or passes it to cancellable APIs.
+
+```cs
+static async Task WorkAsync(CancellationToken cancellationToken)
+{
+    await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
+    cancellationToken.ThrowIfCancellationRequested();
+}
+```
+
+Cancellation is normally reported through `OperationCanceledException`. It does not
+automatically roll back external changes that already happened.
+
+---
+
+### How are exceptions propagated from an async method?
+
+For a method returning `Task`, an exception is stored in the task and rethrown when
+the task is awaited. This is why tasks should not be silently ignored. With
+`Task.WhenAll`, more than one operation may fail, so diagnostics may need to inspect
+all failures.
+
+---
+
+### What is a race condition, and what does `lock` do?
+
+A race condition occurs when a result depends on unpredictable interleaving between
+threads. `lock` provides mutual exclusion for a critical section within a process.
+
+```cs
+private readonly object _gate = new();
+
+lock (_gate)
+{
+    _count++;
+}
+```
+
+Lock a private object, keep the critical section short, and do not use `await` inside
+`lock`. Use `Interlocked` for simple atomic counters, concurrent collections for
+shared collections, and `SemaphoreSlim.WaitAsync` for many async coordination cases.
 
 ---
 
@@ -1213,5 +1697,5 @@ StartCoroutine(WaitAndPrint());
 
 
 ## References
-   - https://github.com/rcallaby/CSharp-Interview-Questions
-    
+
+- https://github.com/rcallaby/CSharp-Interview-Questions
