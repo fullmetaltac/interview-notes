@@ -1056,5 +1056,6 @@ Handy metrics based on numbers above:
 ## References
 - https://github.com/ByteByteGoHq/system-design-101
 - https://github.com/donnemartin/system-design-primer
+- https://designed-to-scale.vercel.app
 - System Design - Alex Xu
 - Designing Data-Intensive Applications - Martin Kleppmann
